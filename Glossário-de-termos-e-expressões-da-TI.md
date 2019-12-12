@@ -11,3 +11,5 @@
 [Whack-a-mole](https://en.wikipedia.org/wiki/Whac-A-Mole): Nome do jogo arcade onde o jogador deve bater em toupeiras que ficam aparecendo. Usado para definir uma tarefa repetitiva, onde sempre que um erro é corrigido, aparece outro que deve ser corrigido a seguir e assim sucessivamente. Muito usado em rotinas de validação, onde a mensagem de erro só mostra um erro e não todos existentes, fazendo o usuário corrigir um erro, e testar novamente até não ocorrer mais erros.
 
 [Snake oil](https://en.wikipedia.org/wiki/Snake_oil): Óleo de cobra. Propaganda enganosa. Antigamente nos EUA era vendido óleo mineral como se fosse óleo de cobra, o qual seria um suposto remédio cura-tudo.
+
+[Hand wavy explanation](https://en.wikipedia.org/wiki/Hand-waving): Explicação com excessivo uso de gestos com as mãos para distrair o ouvinte para que este não perceba uma argumentação fraca. Explicação falaciosa ou com más intenções.
