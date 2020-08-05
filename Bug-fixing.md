@@ -9,12 +9,12 @@ Padrões usados para descobrir defeitos em código. Baseados em isolamento da ca
 - Reprodução do cenário em que o erro ocorre.
 
 ### Onde o erro ocorre no código?
-- Depuração
+- Depuração via debugger.
 - Código sonda
 
 ### Como o erro ocorre no código?
-- Isolamento
-- Regressão
+- Isolamento de trechos suspeitos.
+- Regressão para versões antigas, onde o erro não ocorria.
 
 ##Técnicas
 
