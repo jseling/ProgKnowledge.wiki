@@ -16,7 +16,7 @@ Padrões usados para descobrir defeitos em código. Baseados em isolamento da ca
 - Isolamento de trechos suspeitos.
 - Regressão para versões antigas, onde o erro não ocorria.
 
-##Técnicas
+## Técnicas
 
 ### Código sonda
 Um código fazia uma requisição HTTP e parou de funcionar. Alguma coisa de alguma forma afetou o componente de fazer requisições HTTP.
