@@ -10,6 +10,7 @@ Padrões usados para descobrir defeitos em código.
 
 ### Onde o erro ocorre no código?
 - Depuração via debugger.
+- Log
 - Código sonda
 
 ### Como o erro ocorre no código?
