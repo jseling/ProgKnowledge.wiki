@@ -1,5 +1,5 @@
-# DefectSearchPatterns
-Padrões usados para descobrir defeitos em código. Baseados em isolamento da causa até o momento.
+# Bug search and fix patterns
+Padrões usados para descobrir defeitos em código.
 
 - [A Field Guide to Fixing Bugs](https://sourcery.ai/blog/how-to-find-bugs/)
 
