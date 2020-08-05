@@ -61,7 +61,7 @@ Um memory leak acontece após um código. Adiciono um comando que interrompe o m
 
 ## Tipos de bugs
 
-- Acidentais - Fáceis de resolver
-- Problema de modelagem - Dificeis, mas são os mais recompensadores de se resolver. Suas soluções amadurecem o código.
+- Acidentais - Fáceis de resolver. Resolvidos por manutenção.
+- Problema de modelagem - Difíceis, mas são os mais recompensadores de se resolver. Suas soluções amadurecem o código. Resolvidos por evolução.
 
 https://twitter.com/acdlite/status/1058092028460916736
