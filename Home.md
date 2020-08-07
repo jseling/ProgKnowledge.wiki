@@ -8,7 +8,10 @@
 * Fazer essa validação e executar o negócio compromete a responsabilidade única do método segundo o SOLID.
 * Um método com nome muito longo significaria que ele pode ser separado em outra classe? Um nome comprido geralmente envolve nomeações de escopos que seriam a(s) nova(s) classe(s)?
 
-**Não é bom**
+
+### SOLID e Injeção de dependência
+
+**Não é bom**, classe faz mais de uma coisa, fere o Principio da Responsabilidade Única (SRP) do SOLID
 ```pascal
 TMinhaClasse = class
 private
@@ -25,7 +28,7 @@ begin
 end;
 ```
 
-**É melhor**
+**É melhor**, mas cria dependência de outras implementações
 ```pascal
 TMinhaClasse = class
 public
@@ -42,7 +45,7 @@ begin
 end;
 ```
 
-**É melhor ainda**
+**É melhor ainda**, não fere o SRP e nem cria dependências
 ```pascal
 uses
  uInterfaceFazIsto, uInterfaceFazAquilo;
@@ -60,15 +63,33 @@ end;
 //dependências (dependências de dependências) das outras classes;
 //Torna a classe mais reutilizável e
 //independente/agnóstica ("desconhecedora") de outras implementações.
-constructor TMinhaClasse.Create(_AIFazIsto, _AIFazAquilo);
+constructor TMinhaClasse.Create(_AIFazIsto: IFazIsto; _AIFazAquilo: IFazAquilo);
 begin
  FIFazIsto := _AIFazIsto;
  FIFazAquilo := _AIFazAquilo;
 end;
 
-procedure TMinhaClasse.FazCoisa;
+procedure TMinhaClasse.FazCoisa(_AParams: TTipoParam);
 begin
- FIFazIsto.FazIsto(params); 
- FIFazAquilo.FazAquilo(params);
+ FIFazIsto.FazIsto(_AParams); 
+ FIFazAquilo.FazAquilo(_AParams);
+end;
+```
+
+**Ou**
+```pascal
+uses
+ uInterfaceFazIsto, uInterfaceFazAquilo;
+ 
+TMinhaClasse = class
+public
+ procedure FazCoisa(_AParams: TTipoParam; _AIFazIsto: IFazIsto; _AIFazAquilo: IFazAquilo);
+end;
+
+//injeção de dependência "funcional", pode acabar criando uma lista de parâmetros considerável
+procedure TMinhaClasse.FazCoisa(_AParams: TTipoParam; _AIFazIsto: IFazIsto; _AIFazAquilo: IFazAquilo);
+begin
+ _AIFazIsto.FazIsto(_AParams); 
+ _AIFazAquilo.FazAquilo(_AParams);
 end;
 ```
