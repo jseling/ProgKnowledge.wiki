@@ -86,7 +86,7 @@ public
  procedure FazCoisa(_AParams: TTipoParam; _AIFazIsto: IFazIsto; _AIFazAquilo: IFazAquilo);
 end;
 
-//injeção de dependência "funcional", pode acabar criando uma lista de parâmetros considerável
+//injeção de dependência no método, pode acabar criando uma lista de parâmetros considerável
 procedure TMinhaClasse.FazCoisa(_AParams: TTipoParam; _AIFazIsto: IFazIsto; _AIFazAquilo: IFazAquilo);
 begin
  _AIFazIsto.FazIsto(_AParams); 
