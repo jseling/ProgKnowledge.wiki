@@ -48,6 +48,14 @@ Descobri que era um código que descarregava a DLL de socket.
   end;
 ```
 
+### Bug por corrupção de memória
+As vezes pode ocorrer de um objeto "A" ser destruído, mas ainda ser mantido em algum outro ponto do sistema, um ponteiro "pA" para esse objeto que não existe mais.
+Pode ocorrer do endereço de memória do valor desse ponteiro ser usado por algum outro objeto "B", e se for executada alguma operação no ponteiro "pA", esse valor desse endereço pode acabar sendo alterado, corrompendo alguma propriedade do objeto "B", o que pode gerar um erro instantaneamente ou após algumas operações serem feitas com "B" e tentarem acessar essas propriedades corrompidas.
+
+Ao se deparar com esse cenário o programador focará instintivamente no objeto "B" e nas operações feitas com ele, pois é nele que ocorre o erro, mas não encontrará nenhuma evidência que justifique o erro, pois não há nada de errado com "B". No máximo ele encontrará que até determinado ponto alguma propriedade de "B" tinha um valor, mas misteriosamente após algum evento, ela possui outro valor, na maioria das vezes inválido.
+
+Para descobrir o que gera essa alteração das propriedades pode-se usar **data breakpoints**, que são breakpoints que monitoram um endereço de memória específico, que quando alterado, são disparados, mostrando a callstack do que está gerando essa alteração. Esses breakpoints só podem ser criados em tempo de execução, quando sabe-se qual o endereço de memória que a propriedade ocupará. Usa-se um breakpoint normal para parar a execução em algum ponto que aloque o endereço de memória, vê-se o endereço da propriedade (no Delphi Ctrl+F7 e por exemplo: Pointer(aObjeto.Nome)) e cria-se o data breakpoint apontando para esse entereço.
+
 ## Isolamento
 
 #### Exclusão de código suspeito
